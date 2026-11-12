@@ -1,0 +1,33 @@
+# Java / Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.env.local
+
+# Node / React
+dokit-frontend/node_modules/
+dokit-frontend/dist/
+dokit-frontend/.env.local
+
+# Docker
+docker-compose.override.yml
+
