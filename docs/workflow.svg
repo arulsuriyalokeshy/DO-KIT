@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-label="DOKit End-to-End Workflow">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .title { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .step-box { fill: #1e293b; stroke: #38bdf8; stroke-width: 1.8; rx: 10; }
+      .step-proc { fill: #064e3b; stroke: #34d399; stroke-width: 2; rx: 10; }
+      .step-ok { fill: #064e3b; stroke: #22c55e; stroke-width: 2; rx: 10; }
+      .step-err { fill: #450a0a; stroke: #f87171; stroke-width: 2; rx: 10; }
+      .step-ui { fill: #0c4a6e; stroke: #38bdf8; stroke-width: 2; rx: 10; }
+      .state-panel { fill: #1e293b; stroke: #475569; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 12; }
+      .badge { fill: #38bdf8; rx: 11; }
+      .badge-green { fill: #34d399; rx: 11; }
+      .badge-red { fill: #f87171; rx: 11; }
+      .badge-text { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+      .card-title { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #f8fafc; }
+      .card-text { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 11.5px; fill: #cbd5e1; }
+      .mono { font-family: Consolas, "Courier New", monospace; font-size: 11px; fill: #bae6fd; }
+      .arrow { stroke: #38bdf8; stroke-width: 2.2; fill: none; marker-end: url(#arr); }
+      .arrow-green { stroke: #22c55e; stroke-width: 2.2; fill: none; marker-end: url(#arr-green); }
+      .arrow-red { stroke: #f87171; stroke-width: 2.2; fill: none; marker-end: url(#arr-red); }
+      .arrow-retry { stroke: #fbbf24; stroke-width: 2; stroke-dasharray: 6 4; fill: none; marker-end: url(#arr-amber); }
+      .line-retry-branch { stroke: #fbbf24; stroke-width: 2; stroke-dasharray: 6 4; fill: none; }
+      .state-pill { fill: #0f172a; stroke: #38bdf8; stroke-width: 1.8; rx: 8; }
+      .state-ok { fill: #052e16; stroke: #22c55e; stroke-width: 1.8; rx: 8; }
+      .state-fail { fill: #450a0a; stroke: #f87171; stroke-width: 1.8; rx: 8; }
+      .state-text { font-family: Consolas, "Courier New", monospace; font-size: 12.5px; font-weight: 700; fill: #f8fafc; }
+      .label-text { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 11.5px; font-weight: 600; fill: #fbbf24; }
+    </style>
+
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171" />
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="780" />
+
+  <!-- Title -->
+  <text class="title" x="32" y="42">DOKit — End-to-End Document Processing Workflow</text>
+  <text class="subtitle" x="32" y="64">From user authentication and upload validation through asynchronous Tika/PDFBox intelligence extraction to notifications &amp; audit history</text>
+
+  <!-- ROW 1: Steps 1 to 4 -->
+  <!-- Step 1 -->
+  <rect class="step-box" x="32" y="96" width="256" height="160" />
+  <rect class="badge" x="46" y="110" width="60" height="22" />
+  <text class="badge-text" x="56" y="125">STEP 1</text>
+  <text class="card-title" x="116" y="126">Authenticate</text>
+  <text class="mono" x="46" y="150">POST /api/auth/register|login</text>
+  <text class="card-text" x="46" y="172">• Auth Service (:8081) hashes</text>
+  <text class="card-text" x="54" y="188">passwords with BCrypt</text>
+  <text class="card-text" x="46" y="208">• Issues Access + Refresh JWT</text>
+  <text class="card-text" x="46" y="228">• UI auto-refreshes on 401;</text>
+  <text class="card-text" x="54" y="244">logout blacklists token</text>
+
+  <line x1="288" y1="176" x2="322" y2="176" class="arrow" />
+
+  <!-- Step 2 -->
+  <rect class="step-box" x="324" y="96" width="256" height="160" />
+  <rect class="badge" x="338" y="110" width="60" height="22" />
+  <text class="badge-text" x="348" y="125">STEP 2</text>
+  <text class="card-title" x="408" y="126">Gateway Security</text>
+  <text class="mono" x="338" y="150">API Gateway (:8080)</text>
+  <text class="card-text" x="338" y="172">• Validates Bearer JWT signature</text>
+  <text class="card-text" x="338" y="192">• Injects X-User-Id, Email, Role</text>
+  <text class="card-text" x="338" y="212">• Fixed-window rate limiter</text>
+  <text class="card-text" x="346" y="228">(120 req/min via Redis or RAM)</text>
+  <text class="card-text" x="338" y="244">• Routes to backend service</text>
+
+  <line x1="580" y1="176" x2="614" y2="176" class="arrow" />
+
+  <!-- Step 3 -->
+  <rect class="step-box" x="616" y="96" width="256" height="160" />
+  <rect class="badge" x="630" y="110" width="60" height="22" />
+  <text class="badge-text" x="640" y="125">STEP 3</text>
+  <text class="card-title" x="700" y="126">Upload &amp; Store</text>
+  <text class="mono" x="630" y="150">POST /api/documents/upload</text>
+  <text class="card-text" x="630" y="172">• Validates PDF, DOCX, TXT</text>
+  <text class="card-text" x="630" y="192">• Enforces &lt;= 10 MB &amp; MIME type</text>
+  <text class="card-text" x="630" y="212">• Stores in documents bucket</text>
+  <text class="card-text" x="638" y="228">({userId}/{docId}/{fileName})</text>
+  <text class="card-text" x="630" y="244">• Returns 201 Created immediately</text>
+
+  <line x1="872" y1="176" x2="906" y2="176" class="arrow" />
+
+  <!-- Step 4 -->
+  <rect class="step-box" x="908" y="96" width="260" height="160" />
+  <rect class="badge" x="922" y="110" width="60" height="22" />
+  <text class="badge-text" x="932" y="125">STEP 4</text>
+  <text class="card-title" x="992" y="126">Event Dispatch</text>
+  <text class="mono" x="922" y="150">DocumentUploadedEvent</text>
+  <text class="card-text" x="922" y="172">• Local mode: registers metadata</text>
+  <text class="card-text" x="930" y="188">and calls Processing via @Async</text>
+  <text class="card-text" x="922" y="208">• Docker mode: publishes event</text>
+  <text class="card-text" x="930" y="224">to Kafka topic document.uploaded</text>
+  <text class="card-text" x="922" y="244">• Initial status: UPLOADED</text>
+
+  <!-- Connector Row 1 -> Row 2 -->
+  <path d="M 1038 256 L 1038 286 L 210 286 L 210 314" class="arrow" />
+
+  <!-- ROW 2: Steps 5, 6A/6B, 7 -->
+  <!-- Step 5 -->
+  <rect class="step-proc" x="32" y="316" width="366" height="212" />
+  <rect class="badge-green" x="46" y="330" width="60" height="22" />
+  <text class="badge-text" x="56" y="345">STEP 5</text>
+  <text class="card-title" x="116" y="346">Async Intelligence Pipeline</text>
+  <text class="mono" x="46" y="370">Processing Service (:8084) — up to 3x retries</text>
+  <text class="card-text" x="46" y="392">1. Deduplicate eventId &amp; emit PROCESSING status</text>
+  <text class="card-text" x="46" y="412">2. Read raw file from Local FS / MinIO documents bucket</text>
+  <text class="card-text" x="46" y="432">3. Extract text: PDFBox (PDF), UTF-8 (TXT), Tika (DOCX)</text>
+  <text class="card-text" x="46" y="452">4. Compute stats: pages, words, chars, lines, sentences,</text>
+  <text class="card-text" x="60" y="468">read time (~200 WPM), top 8 keywords &amp; 3-sentence summary</text>
+  <text class="card-text" x="46" y="488">5. Generate A4 report.pdf (PDFBox) + extracted.txt</text>
+  <text class="card-text" x="46" y="508">6. Save artifacts to reports bucket &amp; emit outcome event</text>
+
+  <!-- Split Arrows Step 5 -> 6A & 6B -->
+  <path d="M 398 378 L 436 378 L 436 362 L 456 362" class="arrow-green" />
+  <path d="M 398 462 L 436 462 L 436 478 L 456 478" class="arrow-red" />
+
+  <!-- Step 6A: Success -->
+  <rect class="step-ok" x="458" y="316" width="340" height="98" />
+  <rect class="badge-green" x="472" y="328" width="70" height="22" />
+  <text class="badge-text" x="480" y="343">STEP 6A</text>
+  <text class="card-title" x="550" y="344">Success -&gt; COMPLETED</text>
+  <text class="card-text" x="472" y="366">• Metadata (:8083): saves stats, summary, keys &amp;</text>
+  <text class="card-text" x="480" y="382">audit history; evicts cached document/summary</text>
+  <text class="card-text" x="472" y="400">• Notification (:8085): idempotent SUCCESS alert</text>
+
+  <!-- Step 6B: Failure -->
+  <rect class="step-err" x="458" y="430" width="340" height="98" />
+  <rect class="badge-red" x="472" y="442" width="70" height="22" />
+  <text class="badge-text" x="480" y="457">STEP 6B</text>
+  <text class="card-title" x="550" y="458">Failure -&gt; FAILED</text>
+  <text class="card-text" x="472" y="480">• Metadata (:8083): stores errorMessage, retryCount</text>
+  <text class="card-text" x="480" y="496">&amp; FAILED audit entry (with cache eviction)</text>
+  <text class="card-text" x="472" y="514">• Notification (:8085): idempotent FAILURE alert</text>
+
+  <!-- Arrows 6A/6B -> Step 7 -->
+  <path d="M 798 362 L 822 362 L 822 396 L 844 396" class="arrow-green" />
+  <path d="M 798 478 L 822 478 L 822 446 L 844 446" class="arrow-red" />
+
+  <!-- Step 7 -->
+  <rect class="step-ui" x="846" y="316" width="322" height="212" />
+  <rect class="badge" x="860" y="330" width="60" height="22" />
+  <text class="badge-text" x="870" y="345">STEP 7</text>
+  <text class="card-title" x="930" y="346">Dashboard &amp; Actions</text>
+  <text class="mono" x="860" y="370">React Dashboard (:5173)</text>
+  <text class="card-text" x="860" y="392">• Polls every 2.5s while any doc is</text>
+  <text class="card-text" x="868" y="408">UPLOADED or PROCESSING</text>
+  <text class="card-text" x="860" y="428">• Modal tabs: Stats &amp; Summary,</text>
+  <text class="card-text" x="868" y="444">Extracted Text, Audit History</text>
+  <text class="card-text" x="860" y="464">• Download PDF intelligence report</text>
+  <text class="card-text" x="860" y="484">• Retry (POST .../retry) or Delete</text>
+  <text class="card-text" x="860" y="504">• Notification bell &amp; mark-read</text>
+
+  <!-- ROW 3: State Machine -->
+  <rect class="state-panel" x="32" y="562" width="1136" height="192" />
+  <text class="card-title" x="52" y="590">Document Lifecycle State Machine</text>
+
+  <rect class="state-pill" x="82" y="622" width="160" height="44" />
+  <text class="state-text" x="122" y="649">UPLOADED</text>
+
+  <line x1="242" y1="644" x2="352" y2="644" class="arrow" />
+  <text class="card-text" x="254" y="634">Event queued</text>
+
+  <rect class="state-pill" x="354" y="622" width="176" height="44" />
+  <text class="state-text" x="394" y="649">PROCESSING</text>
+
+  <path d="M 530 634 L 664 606" class="arrow-green" />
+  <text class="card-text" x="544" y="606">Extracted &amp; PDF saved</text>
+  <rect class="state-ok" x="666" y="584" width="176" height="42" />
+  <text class="state-text" x="708" y="610">COMPLETED</text>
+
+  <path d="M 530 654 L 664 684" class="arrow-red" />
+  <text class="card-text" x="544" y="688">3 attempts failed</text>
+  <rect class="state-fail" x="666" y="664" width="176" height="42" />
+  <text class="state-text" x="724" y="690">FAILED</text>
+
+  <!-- Retry Loop -->
+  <path d="M 842 605 L 980 605 L 980 685" class="line-retry-branch" />
+  <path d="M 842 685 L 980 685 L 980 736 L 442 736 L 442 668" class="arrow-retry" />
+  <text class="label-text" x="488" y="726">Manual Reprocess: POST /api/documents/{id}/retry (fetches metadata snapshot)</text>
+</svg>

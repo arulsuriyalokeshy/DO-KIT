@@ -24,8 +24,13 @@ public class DocumentProcessedEvent {
     private int pageCount;
     private int wordCount;
     private int characterCount;
+    private int lineCount;
+    private int paragraphCount;
+    private int sentenceCount;
+    private int readingTimeMinutes;
+    private String topKeywords;
+    private String summary;
     private String reportObjectKey;
     private String extractedTextKey;
     private LocalDateTime processedAt;
 }
-

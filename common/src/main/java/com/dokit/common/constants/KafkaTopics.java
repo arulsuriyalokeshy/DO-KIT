@@ -11,7 +11,7 @@ public final class KafkaTopics {
     }
 
     public static final String DOCUMENT_UPLOADED = "document.uploaded";
+    public static final String DOCUMENT_PROCESSING = "document.processing";
     public static final String DOCUMENT_PROCESSED = "document.processed";
     public static final String DOCUMENT_FAILED = "document.failed";
 }
-

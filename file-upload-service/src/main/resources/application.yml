@@ -1,0 +1,30 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: file-upload-service
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  kafka:
+    enabled: false
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+dokit:
+  storage:
+    type: local
+    local-path: ${DOKIT_STORAGE_PATH:${user.home}/.dokit/storage}
+  services:
+    metadata-url: ${METADATA_SERVICE_URL:http://localhost:8083}
+    processing-url: ${PROCESSING_SERVICE_URL:http://localhost:8084}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

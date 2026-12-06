@@ -31,3 +31,7 @@ dokit-frontend/.env.local
 # Docker
 docker-compose.override.yml
 
+# Local runtime data & logs
+.dokit-runtime/
+dokit-uploads/
+

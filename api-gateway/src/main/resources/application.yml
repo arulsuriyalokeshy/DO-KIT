@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisReactiveAutoConfiguration
+      - org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  cloud:
+    gateway:
+      routes:
+        - id: auth-service
+          uri: ${AUTH_SERVICE_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/auth/**
+        - id: file-upload-service
+          uri: ${FILE_UPLOAD_SERVICE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/documents/upload/**
+        - id: processing-service
+          uri: ${PROCESSING_SERVICE_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/processing/**,/api/documents/*/report,/api/documents/*/text,/api/documents/*/retry
+        - id: metadata-service
+          uri: ${METADATA_SERVICE_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/documents/**
+        - id: notification-service
+          uri: ${NOTIFICATION_SERVICE_URL:http://localhost:8085}
+          predicates:
+            - Path=/api/notifications/**
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+  main:
+    web-application-type: reactive
+
+dokit:
+  redis:
+    enabled: false
+  rate-limit:
+    enabled: true
+    requests-per-minute: 120
+
+jwt:
+  secret: ${JWT_SECRET:dokit-jwt-secret-key-that-is-at-least-256-bits-long-for-hs256}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      enabled: true

@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" role="img" aria-label="DOKit System Architecture">
+  <defs>
+    <style>
+      .bg { fill: #0f172a; }
+      .layer-client { fill: #1e293b; stroke: #38bdf8; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 14; }
+      .layer-gateway { fill: #1e293b; stroke: #818cf8; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 14; }
+      .layer-services { fill: #1e293b; stroke: #34d399; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 14; }
+      .layer-data { fill: #1e293b; stroke: #fbbf24; stroke-width: 1.5; stroke-dasharray: 6 4; rx: 14; }
+      .layer-label { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+      .box-client { fill: #0c4a6e; stroke: #38bdf8; stroke-width: 2; rx: 10; }
+      .box-gateway { fill: #312e81; stroke: #818cf8; stroke-width: 2; rx: 10; }
+      .box-service { fill: #064e3b; stroke: #34d399; stroke-width: 2; rx: 10; }
+      .box-data { fill: #451a03; stroke: #fbbf24; stroke-width: 2; rx: 10; }
+      .box-bus { fill: #4c1d95; stroke: #c084fc; stroke-width: 2; rx: 10; }
+      .title { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 24px; font-weight: 700; fill: #f8fafc; }
+      .subtitle { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 13px; fill: #94a3b8; }
+      .card-title { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 14px; font-weight: 700; fill: #f8fafc; }
+      .card-port { font-family: Consolas, "Courier New", monospace; font-size: 12px; font-weight: 700; fill: #bae6fd; }
+      .card-text { font-family: "Segoe UI", Inter, Arial, sans-serif; font-size: 11.5px; fill: #cbd5e1; }
+      .pill { fill: #0f172a; stroke: #475569; stroke-width: 1; rx: 6; }
+      .pill-text { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; fill: #e2e8f0; }
+      .line-sync { stroke: #38bdf8; stroke-width: 2; fill: none; marker-end: url(#arrow-sync); }
+      .line-async { stroke: #c084fc; stroke-width: 2.2; stroke-dasharray: 6 4; fill: none; marker-end: url(#arrow-async); }
+      .line-data { stroke: #fbbf24; stroke-width: 1.8; fill: none; marker-end: url(#arrow-data); }
+      .edge-label { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; fill: #e2e8f0; }
+      .edge-bg { fill: #0f172a; opacity: 0.94; rx: 4; }
+    </style>
+
+    <marker id="arrow-sync" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+    </marker>
+    <marker id="arrow-async" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc" />
+    </marker>
+    <marker id="arrow-data" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24" />
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1200" height="840" />
+
+  <!-- Header -->
+  <text class="title" x="32" y="42">DOKit — System Architecture Overview</text>
+  <text class="subtitle" x="32" y="64">Java 21 • Spring Boot 3.4 • Spring Cloud Gateway • Apache Tika &amp; PDFBox • React 18 + TypeScript • Dual-Mode (Local Standalone / Docker)</text>
+
+  <!-- Legend -->
+  <g transform="translate(762, 24)">
+    <rect x="0" y="0" width="394" height="44" fill="#1e293b" stroke="#334155" stroke-width="1" rx="8" />
+    <line x1="16" y1="22" x2="48" y2="22" class="line-sync" />
+    <text class="card-text" x="56" y="26">HTTP / REST</text>
+    <line x1="146" y1="22" x2="178" y2="22" class="line-async" />
+    <text class="card-text" x="186" y="26">Kafka / Async REST</text>
+    <line x1="304" y1="22" x2="334" y2="22" class="line-data" />
+    <text class="card-text" x="342" y="26">Data I/O</text>
+  </g>
+
+  <!-- LAYER 1: CLIENT -->
+  <rect class="layer-client" x="32" y="88" width="1124" height="104" />
+  <text class="layer-label" fill="#38bdf8" x="48" y="109">1. Client Layer</text>
+
+  <rect class="box-client" x="244" y="116" width="700" height="62" />
+  <text class="card-title" x="268" y="140">React 18 + TypeScript Dashboard</text>
+  <text class="card-port" x="530" y="140">Port :5173 (Vite Dev Proxy /api -&gt; :8080)</text>
+  <text class="card-text" x="268" y="162">Drag &amp; Drop Upload • Auto JWT Refresh • 2.5s Live Polling • Insights Modal • PDF Report Download • Notifications</text>
+
+  <!-- Arrow Client -> Gateway -->
+  <line x1="594" y1="178" x2="594" y2="226" class="line-sync" />
+  <rect class="edge-bg" x="492" y="191" width="204" height="18" />
+  <text class="edge-label" x="500" y="204">HTTP + Bearer JWT (/api/**)</text>
+
+  <!-- LAYER 2: EDGE / API GATEWAY -->
+  <rect class="layer-gateway" x="32" y="216" width="1124" height="114" />
+  <text class="layer-label" fill="#818cf8" x="48" y="237">2. Edge &amp; Security Layer</text>
+
+  <rect class="box-gateway" x="164" y="246" width="860" height="70" />
+  <text class="card-title" x="188" y="272">API Gateway (Spring Cloud Gateway WebFlux)</text>
+  <text class="card-port" x="534" y="272">Port :8080</text>
+  <text class="card-text" x="188" y="296">CORS • Public Path Bypass (/api/auth/login,register,refresh) • JWT Validation Filter (injects X-User-Id, X-User-Email, X-User-Role)</text>
+  <rect class="pill" x="848" y="258" width="158" height="22" />
+  <text class="pill-text" x="858" y="273">Rate Limit: 120 req/m</text>
+
+  <!-- Routing Arrows Gateway -> 5 Services -->
+  <path d="M 314 316 L 314 352 L 150 352 L 150 398" class="line-sync" />
+  <path d="M 454 316 L 454 352 L 372 352 L 372 398" class="line-sync" />
+  <path d="M 594 316 L 594 398" class="line-sync" />
+  <path d="M 734 316 L 734 352 L 816 352 L 816 398" class="line-sync" />
+  <path d="M 874 316 L 874 352 L 1038 352 L 1038 398" class="line-sync" />
+
+  <rect class="edge-bg" x="104" y="343" width="92" height="16" />
+  <text class="edge-label" x="108" y="355">/api/auth/**</text>
+  <rect class="edge-bg" x="310" y="343" width="124" height="16" />
+  <text class="edge-label" x="314" y="355">/documents/upload</text>
+  <rect class="edge-bg" x="531" y="343" width="126" height="16" />
+  <text class="edge-label" x="535" y="355">/api/documents/**</text>
+  <rect class="edge-bg" x="745" y="343" width="142" height="16" />
+  <text class="edge-label" x="749" y="355">report / text / retry</text>
+  <rect class="edge-bg" x="966" y="343" width="144" height="16" />
+  <text class="edge-label" x="970" y="355">/api/notifications/**</text>
+
+  <!-- LAYER 3: MICROSERVICES -->
+  <rect class="layer-services" x="32" y="370" width="1124" height="192" />
+  <text class="layer-label" fill="#34d399" x="48" y="391">3. Microservices Layer (Spring Boot 3 + dokit-common)</text>
+
+  <!-- Service 1: Auth -->
+  <rect class="box-service" x="48" y="400" width="204" height="146" />
+  <text class="card-title" x="62" y="424">Auth Service</text>
+  <text class="card-port" x="186" y="424">:8081</text>
+  <text class="card-text" x="62" y="448">• Register &amp; Login</text>
+  <text class="card-text" x="62" y="466">• BCrypt Password Hash</text>
+  <text class="card-text" x="62" y="484">• Access + Refresh JWT</text>
+  <text class="card-text" x="62" y="502">• Logout Blacklist</text>
+  <rect class="pill" x="62" y="514" width="176" height="22" />
+  <text class="pill-text" x="70" y="529">DB: auth_db (JPA)</text>
+
+  <!-- Service 2: File Upload -->
+  <rect class="box-service" x="270" y="400" width="204" height="146" />
+  <text class="card-title" x="284" y="424">File Upload</text>
+  <text class="card-port" x="408" y="424">:8082</text>
+  <text class="card-text" x="284" y="448">• PDF / DOCX / TXT</text>
+  <text class="card-text" x="284" y="466">• Max Size &lt;= 10 MB</text>
+  <text class="card-text" x="284" y="484">• Safe Filename &amp; MIME</text>
+  <text class="card-text" x="284" y="502">• Emit Upload Event</text>
+  <rect class="pill" x="284" y="514" width="176" height="22" />
+  <text class="pill-text" x="292" y="529">Bucket: documents</text>
+
+  <!-- Service 3: Metadata -->
+  <rect class="box-service" x="492" y="400" width="204" height="146" />
+  <text class="card-title" x="506" y="424">Metadata Service</text>
+  <text class="card-port" x="632" y="424">:8083</text>
+  <text class="card-text" x="506" y="448">• CRUD, Search, Page</text>
+  <text class="card-text" x="506" y="466">• Status Audit History</text>
+  <text class="card-text" x="506" y="484">• Event Idempotency</text>
+  <text class="card-text" x="506" y="502">• Summary Caching</text>
+  <rect class="pill" x="506" y="514" width="176" height="22" />
+  <text class="pill-text" x="514" y="529">DB: metadata_db (JPA)</text>
+
+  <!-- Service 4: Processing -->
+  <rect class="box-service" x="714" y="400" width="204" height="146" />
+  <text class="card-title" x="728" y="424">Processing</text>
+  <text class="card-port" x="852" y="424">:8084</text>
+  <text class="card-text" x="728" y="448">• PDFBox + Apache Tika</text>
+  <text class="card-text" x="728" y="466">• NLP Stats &amp; Keywords</text>
+  <text class="card-text" x="728" y="484">• Extractive Summary</text>
+  <text class="card-text" x="728" y="502">• A4 PDF Report + 3x Retry</text>
+  <rect class="pill" x="728" y="514" width="176" height="22" />
+  <text class="pill-text" x="736" y="529">Bucket: reports</text>
+
+  <!-- Service 5: Notification -->
+  <rect class="box-service" x="936" y="400" width="204" height="146" />
+  <text class="card-title" x="950" y="424">Notification</text>
+  <text class="card-port" x="1074" y="424">:8085</text>
+  <text class="card-text" x="950" y="448">• Success/Failure Alerts</text>
+  <text class="card-text" x="950" y="466">• Unread Badge Count</text>
+  <text class="card-text" x="950" y="484">• Mark Read / Delete</text>
+  <text class="card-text" x="950" y="502">• Event Idempotency</text>
+  <rect class="pill" x="950" y="514" width="176" height="22" />
+  <text class="pill-text" x="958" y="529">DB: notification_db</text>
+
+  <!-- LAYER 4: DATA, EVENT PIPELINE & STORAGE -->
+  <rect class="layer-data" x="32" y="616" width="1124" height="202" />
+  <text class="layer-label" fill="#fbbf24" x="48" y="637">4. Dual-Mode Data, Storage &amp; Event Pipeline (Local Standalone Default  |  Docker Profile)</text>
+
+  <!-- Event Pipeline Box -->
+  <rect class="box-bus" x="48" y="650" width="318" height="152" />
+  <text class="card-title" x="64" y="674">Event Pipeline</text>
+  <text class="card-text" x="64" y="696">Local: Async REST Dispatch (@Async)</text>
+  <text class="card-text" x="64" y="714">Docker: Apache Kafka (4 Topics)</text>
+  <rect class="pill" x="64" y="726" width="286" height="20" />
+  <text class="pill-text" x="72" y="740">document.uploaded • document.processing</text>
+  <rect class="pill" x="64" y="752" width="286" height="20" />
+  <text class="pill-text" x="72" y="766">document.processed • document.failed</text>
+  <text class="card-text" x="64" y="790">EventId deduplication across consumers</text>
+
+  <!-- Databases Box -->
+  <rect class="box-data" x="386" y="650" width="246" height="152" />
+  <text class="card-title" x="402" y="674">Databases (Per Service)</text>
+  <text class="card-text" x="402" y="696">Local: H2 File-Backed</text>
+  <text class="card-text" x="402" y="714">Docker: PostgreSQL 16</text>
+  <rect class="pill" x="402" y="726" width="214" height="20" />
+  <text class="pill-text" x="410" y="740">auth_db  |  metadata_db</text>
+  <rect class="pill" x="402" y="752" width="214" height="20" />
+  <text class="pill-text" x="410" y="766">notification_db</text>
+  <text class="card-text" x="402" y="790">Audit &amp; processed_events tables</text>
+
+  <!-- Object Storage Box -->
+  <rect class="box-data" x="652" y="650" width="246" height="152" />
+  <text class="card-title" x="668" y="674">Object Storage</text>
+  <text class="card-text" x="668" y="696">Local: LocalStorageService</text>
+  <text class="card-text" x="668" y="714">Docker: MinIO S3 (:9000/:9001)</text>
+  <rect class="pill" x="668" y="726" width="214" height="20" />
+  <text class="pill-text" x="676" y="740">documents/{userId}/{docId}</text>
+  <rect class="pill" x="668" y="752" width="214" height="20" />
+  <text class="pill-text" x="676" y="766">reports/.../report.pdf &amp; .txt</text>
+  <text class="card-text" x="668" y="790">Path-traversal guarded</text>
+
+  <!-- Cache & Rate Limit Box -->
+  <rect class="box-data" x="918" y="650" width="222" height="152" />
+  <text class="card-title" x="934" y="674">Cache &amp; Rate Store</text>
+  <text class="card-text" x="934" y="696">Local: ConcurrentMap / Memory</text>
+  <text class="card-text" x="934" y="714">Docker: Redis 7 (:6379)</text>
+  <rect class="pill" x="934" y="726" width="190" height="20" />
+  <text class="pill-text" x="942" y="740">Gateway Rate Counters</text>
+  <rect class="pill" x="934" y="752" width="190" height="20" />
+  <text class="pill-text" x="942" y="766">JWT Blacklist &amp; Metadata</text>
+  <text class="card-text" x="934" y="790">Auto-evicted on updates</text>
+
+  <!-- Clean Routing in Channels (y=546..650 and x=1178 outside boxes) -->
+  <!-- Upload -> Event Bus -->
+  <path d="M 332 546 L 332 574 L 190 574 L 190 648" class="line-async" />
+  <!-- Processing <-> Event Bus -->
+  <path d="M 754 546 L 754 584 L 244 584 L 244 648" class="line-async" />
+  <!-- Event Bus -> Metadata & Notification -->
+  <path d="M 288 650 L 288 594 L 542 594 L 542 548" class="line-async" />
+  <path d="M 318 650 L 318 604 L 994 604 L 994 548" class="line-async" />
+
+  <!-- Auth, Metadata, Notification -> DB -->
+  <path d="M 110 546 L 110 568 L 430 568 L 430 648" class="line-data" />
+  <path d="M 594 546 L 594 580 L 509 580 L 509 648" class="line-data" />
+  <path d="M 1054 546 L 1054 568 L 588 568 L 588 648" class="line-data" />
+
+  <!-- Upload & Processing <-> Object Storage -->
+  <path d="M 412 546 L 412 576 L 732 576 L 732 648" class="line-data" />
+  <path d="M 836 546 L 836 648" class="line-data" />
+
+  <!-- Metadata -> Cache -->
+  <path d="M 652 546 L 652 590 L 958 590 L 958 648" class="line-data" />
+
+  <!-- Gateway -> Cache (outside right perimeter x=1178) -->
+  <path d="M 1024 282 L 1178 282 L 1178 726 L 1142 726" class="line-data" />
+  <rect class="edge-bg" x="1040" y="264" width="112" height="16" />
+  <text class="edge-label" x="1044" y="276">Rate Limit Store</text>
+</svg>
